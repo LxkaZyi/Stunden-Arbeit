@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbeitsstunden App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Arbeitszeit & Aufträge</p>
+        <h1>Stunden sauber verbuchen</h1>
+        <p class="subtitle">Erfasse Aufträge, Stunden und Stundenlohn. Die App berechnet automatisch Beträge je Auftrag und die Gesamtsumme.</p>
+      </div>
+      <section class="total-card" aria-label="Gesamtsumme">
+        <span>Gesamt verdient</span>
+        <strong id="grandTotal">0,00 €</strong>
+        <small id="openJobsSummary">0 aktive Aufträge</small>
+      </section>
+    </header>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Neuen Auftrag anlegen</h2>
+          <p>Alle Werte können später geändert werden.</p>
+        </div>
+      </div>
+
+      <form id="jobForm" class="job-form">
+        <label>
+          Auftrag
+          <input id="jobName" type="text" placeholder="z. B. Kunde Müller / Baustelle A" required />
+        </label>
+
+        <label>
+          Stunden
+          <input id="jobHours" type="number" min="0" step="0.25" placeholder="0" required />
+        </label>
+
+        <label>
+          Stundenlohn (€)
+          <input id="jobRate" type="number" min="0" step="0.01" placeholder="0,00" required />
+        </label>
+
+        <button type="submit">Auftrag hinzufügen</button>
+      </form>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Aufträge suchen..." />
+      </div>
+      <select id="statusFilter" aria-label="Status filtern">
+        <option value="all">Alle Aufträge</option>
+        <option value="open">Nur offene</option>
+        <option value="done">Nur fertige</option>
+      </select>
+    </section>
+
+    <section class="jobs-section">
+      <div class="section-title">
+        <h2>Aufträge</h2>
+        <button id="clearDoneBtn" class="ghost-button" type="button">Fertige löschen</button>
+      </div>
+      <div id="jobsList" class="jobs-list"></div>
+      <div id="emptyState" class="empty-state">
+        <strong>Noch keine Aufträge</strong>
+        <p>Lege deinen ersten Auftrag an, um Stunden und Verdienst zu erfassen.</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="jobTemplate">
+    <article class="job-card">
+      <div class="job-topline">
+        <label class="checkbox-line">
+          <input class="done-toggle" type="checkbox" />
+          <span class="status-pill">Offen</span>
+        </label>
+        <button class="delete-button" type="button" aria-label="Auftrag löschen">×</button>
+      </div>
+
+      <input class="job-title-input" type="text" />
+
+      <div class="job-grid">
+        <label>
+          Stunden
+          <input class="hours-input" type="number" min="0" step="0.25" />
+        </label>
+        <label>
+          Stundenlohn (€)
+          <input class="rate-input" type="number" min="0" step="0.01" />
+        </label>
+        <div class="earning-box">
+          <span>Betrag</span>
+          <strong class="job-total">0,00 €</strong>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

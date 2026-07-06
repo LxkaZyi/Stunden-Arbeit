@@ -1,0 +1,324 @@
+:root {
+  --bg: #111614;
+  --panel: #1b2420;
+  --panel-soft: #24302b;
+  --muted: #9eb0a7;
+  --text: #f1f6f3;
+  --accent: #7bd88f;
+  --accent-dark: #2f8f57;
+  --line: rgba(255, 255, 255, 0.09);
+  --danger: #ff7b7b;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(123, 216, 143, 0.16), transparent 36rem),
+    linear-gradient(135deg, #101412 0%, #18201d 48%, #0d120f 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 340px);
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  line-height: 0.95;
+  max-width: 760px;
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+}
+
+.subtitle,
+.panel-header p,
+.empty-state p {
+  color: var(--muted);
+}
+
+.subtitle {
+  max-width: 660px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.total-card,
+.panel,
+.job-card,
+.toolbar {
+  background: rgba(27, 36, 32, 0.9);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.total-card {
+  border-radius: 28px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.total-card span,
+.total-card small {
+  color: var(--muted);
+}
+
+.total-card strong {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--accent);
+}
+
+.panel {
+  border-radius: 28px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.panel-header {
+  margin-bottom: 18px;
+}
+
+.job-form,
+.job-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+input,
+select {
+  width: 100%;
+  color: var(--text);
+  background: #111815;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(123, 216, 143, 0.72);
+  box-shadow: 0 0 0 4px rgba(123, 216, 143, 0.11);
+}
+
+button {
+  border: 0;
+  border-radius: 16px;
+  padding: 14px 18px;
+  color: #07110b;
+  background: linear-gradient(135deg, var(--accent), #a8f0b3);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s, filter 0.18s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 14px;
+  border-radius: 22px;
+  padding: 14px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.ghost-button {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.jobs-list {
+  display: grid;
+  gap: 16px;
+}
+
+.job-card {
+  border-radius: 24px;
+  padding: 18px;
+}
+
+.job-card.done {
+  opacity: 0.72;
+}
+
+.job-card.done .job-title-input {
+  text-decoration: line-through;
+}
+
+.job-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.checkbox-line {
+  display: inline-flex;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-line input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: rgba(123, 216, 143, 0.12);
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.job-card.done .status-pill {
+  color: #d8e3dd;
+  background: var(--panel-soft);
+}
+
+.delete-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--danger);
+  background: rgba(255, 123, 123, 0.09);
+  border: 1px solid rgba(255, 123, 123, 0.2);
+  font-size: 1.4rem;
+}
+
+.job-title-input {
+  margin-bottom: 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.job-grid {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.earning-box {
+  min-height: 74px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(123, 216, 143, 0.12), rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--line);
+  display: grid;
+  align-content: center;
+  gap: 4px;
+}
+
+.earning-box span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.earning-box strong {
+  color: var(--accent);
+  font-size: 1.35rem;
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 24px;
+  padding: 36px 18px;
+  background: rgba(27, 36, 32, 0.42);
+}
+
+.empty-state.visible {
+  display: block;
+}
+
+@media (max-width: 780px) {
+  .hero,
+  .job-form,
+  .toolbar,
+  .job-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell {
+    width: min(100% - 20px, 1120px);
+    padding: 24px 0;
+  }
+
+  .panel,
+  .total-card {
+    border-radius: 22px;
+  }
+}
